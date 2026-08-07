@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrés Vargas | Economía Ambiental y de Recursos Naturales</title>
+<meta name="description" content="Andrés Vargas — Economista. Uso sostenible de recursos naturales, valoración ambiental y conservación de la biodiversidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F2A24;
+    --panel:#153631;
+    --panel-2:#1B433C;
+    --gold:#C9A227;
+    --clay:#8FBBA0;
+    --paper:#EDE6D6;
+    --paper-dim:#A9BAB2;
+    --line:rgba(237,230,214,0.14);
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    font-size:16px;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0 0 .4em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:.6em;
+    display:block;
+  }
+  a{color:var(--clay); text-decoration:none; border-bottom:1px solid transparent;}
+  a:hover, a:focus-visible{border-bottom-color:var(--gold); color:var(--gold);}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  /* topographic contour signature, drawn once and reused */
+  .contours{
+    position:absolute; inset:0; z-index:0; opacity:.35; pointer-events:none;
+  }
+
+  header.nav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(15,42,36,.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-name{font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; color:var(--paper); border:none;}
+  .nav-name:hover{color:var(--gold); border:none;}
+  nav.links{display:flex; gap:22px; font-size:.88rem;}
+  nav.links a{color:var(--paper-dim); border:none;}
+  nav.links a:hover{color:var(--gold);}
+  .navtoggle{display:none; background:none; border:1px solid var(--line); color:var(--paper); padding:8px 12px; border-radius:6px; font-family:'IBM Plex Mono',monospace; font-size:.8rem;}
+
+  section{
+    max-width:var(--maxw); margin:0 auto; padding:52px 24px;
+    position:relative;
+  }
+  section + section{border-top:1px solid var(--line);}
+
+  .hero{
+    padding-top:110px; padding-bottom:100px; overflow:hidden;
+  }
+  .hero-inner{
+    position:relative; z-index:1; display:flex; align-items:center; gap:48px;
+  }
+  .hero-content{flex:1; min-width:280px;}
+  .hero-photo{
+    flex-shrink:0; width:180px; height:180px; border-radius:50%;
+    overflow:hidden; border:2px solid var(--gold);
+    box-shadow:0 0 0 8px rgba(201,162,39,.08);
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .hero h1{font-size:clamp(2.4rem, 6vw, 3.6rem); line-height:1.05;}
+  .hero .role{font-size:1.15rem; color:var(--clay); font-family:'Fraunces',serif; font-style:italic; margin-bottom:1.4em;}
+  .hero p.lede{max-width:60ch; color:var(--paper); font-size:1.05rem;}
+  .hero-links{margin-top:2em; display:flex; flex-wrap:wrap; gap:14px;}
+  .pill{
+    font-family:'IBM Plex Mono', monospace; font-size:.78rem;
+    border:1px solid var(--line); padding:8px 14px; border-radius:100px;
+    color:var(--paper-dim); border-bottom:1px solid var(--line) !important;
+  }
+  .pill:hover{border-color:var(--gold); color:var(--gold);}
+
+  .lang-toggle{
+    display:inline-flex; margin-top:1.6em; gap:0; border:1px solid var(--line); border-radius:8px; overflow:hidden;
+  }
+  .lang-toggle button{
+    font-family:'IBM Plex Mono', monospace; font-size:.75rem; letter-spacing:.06em;
+    background:none; border:none; color:var(--paper-dim); padding:8px 16px; cursor:pointer;
+  }
+  .lang-toggle button.active{background:var(--gold); color:var(--ink); font-weight:600;}
+  .lang-block{display:none;}
+  .lang-block.active{display:block;}
+
+  .edu-list{list-style:none; padding:0; margin:1.6em 0 0; border-top:1px solid var(--line);}
+  .edu-list li{padding:16px 0; border-bottom:1px solid var(--line); display:flex; gap:18px; flex-wrap:wrap;}
+  .edu-list .yr{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:.85rem; min-width:70px;}
+
+  .projlist{margin:0 0 20px;}
+  .proj{
+    border-top:1px solid var(--line); padding:26px 0;
+  }
+  .proj:last-child{border-bottom:1px solid var(--line);}
+  .proj-head{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:baseline;}
+  .proj h3{font-size:1.15rem; margin:0; color:var(--paper);}
+  .proj .meta{font-family:'IBM Plex Mono',monospace; font-size:.78rem; color:var(--paper-dim); white-space:nowrap;}
+  .proj p.desc{margin:.9em 0 0; color:var(--paper-dim); max-width:70ch;}
+
+  .pubgroup summary{
+    cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:.85rem;
+    color:var(--gold); padding:14px 0; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between;
+  }
+  .pubgroup summary::-webkit-details-marker{display:none;}
+  .publist{list-style:none; padding:0; margin:0 0 20px;}
+  .publist li{padding:12px 0 12px 0; border-bottom:1px solid var(--line); font-size:.95rem; color:var(--paper-dim);}
+  .publist li .yr{color:var(--gold); font-family:'IBM Plex Mono',monospace; font-size:.82rem; margin-right:6px;}
+  .publist li a{margin-left:6px;}
+
+  .courses{display:grid; gap:22px; margin-top:1.6em;}
+  .course{border:1px solid var(--line); border-radius:10px; padding:22px;}
+  .course .cyear{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:.78rem;}
+  .course h3{margin:.3em 0 .5em; font-size:1.1rem;}
+  .course p{color:var(--paper-dim); margin:0 0 .6em;}
+
+  footer{
+    max-width:var(--maxw); margin:0 auto; padding:60px 24px 90px;
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+    border-top:1px solid var(--line);
+  }
+  footer .mail{font-family:'IBM Plex Mono',monospace; color:var(--paper);}
+  footer .socials{display:flex; gap:18px; font-size:.85rem;}
+
+  @media (max-width:640px){
+    nav.links{display:none; position:absolute; top:56px; right:0; left:0; background:var(--panel); flex-direction:column; padding:16px 24px; gap:14px; border-bottom:1px solid var(--line);}
+    nav.links.open{display:flex;}
+    .navtoggle{display:inline-block;}
+    section{padding:36px 20px;}
+    .hero-inner{flex-direction:column-reverse; text-align:center; gap:28px;}
+    .hero-links{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Andrés Vargas</a>
+    <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="navlinks">Menú</button>
+    <nav class="links" id="navlinks">
+      <a href="#bio">Biografía</a>
+      <a href="#ensenanza">Enseñanza</a>
+      <a href="#publicaciones">Publicaciones</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="contours" viewBox="0 0 900 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20,320 C150,260 250,340 400,300 C550,260 650,330 920,270" fill="none" stroke="#C9A227" stroke-width="1"/>
+    <path d="M-20,350 C150,300 260,370 420,330 C570,295 660,360 920,310" fill="none" stroke="#8FBBA0" stroke-width="1"/>
+    <path d="M-20,290 C160,230 240,300 410,265 C560,230 640,290 920,235" fill="none" stroke="#8FBBA0" stroke-width="1"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="eyebrow">Economía ambiental &amp; de recursos naturales</span>
+      <h1>Andrés Vargas</h1>
+      <div class="role">PhD, Universidad de Griffith · Universidad del Norte</div>
+      <p class="lede">Investigo la dimensión económica de las relaciones entre los humanos y la naturaleza: uso sostenible de recursos renovables, valoración ambiental y económica, y conservación de la biodiversidad.</p>
+      <div class="hero-links">
+        <a class="pill" href="https://www.researchgate.net/profile/Andres-Vargas-10?ev=hdr_xprf" target="_blank" rel="noopener">ResearchGate</a>
+        <a class="pill" href="https://scholar.google.com/citations?user=Re6wefAAAAAJ&hl=es" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="pill" href="https://orcid.org/0000-0002-8642-6154" target="_blank" rel="noopener">ORCID</a>
+        <a class="pill" href="mailto:andresmv@uninorte.edu.co">andresmv@uninorte.edu.co</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- Reemplaza este src por "profile.jpg" una vez guardes tu foto en la carpeta del proyecto -->
+      <img src="profile.jpeg" alt="Foto de Andrés Vargas" width="180" height="180">
+    </div>
+  </div>
+</section>
+
+<section id="bio">
+  <span class="eyebrow">Sobre mí</span>
+  <div class="lang-toggle">
+    <button class="active" data-lang="es">ES</button>
+    <button data-lang="en">EN</button>
+  </div>
+
+  <div class="lang-block active" data-lang="es">
+    <p>Soy un economista que investiga la dimensión económica de las relaciones entre los humanos y la naturaleza. Mis áreas de investigación incluyen el uso sostenible de recursos renovables, la valoración ambiental, económica y no económica, y la conservación de la biodiversidad. Estoy muy interesado en entender las consecuencias económicas y financieras de la pérdida de biodiversidad.</p>
+    <p>Estudié economía en la Universidad Externado de Colombia, realicé una Maestría en Economía en la Universidad Nacional de Colombia, y obtuve un PhD de la Universidad de Griffith, Australia.</p>
+  </div>
+
+  <div class="lang-block" data-lang="en">
+    <p>I'm an economist researching the economic dimension of human–nature relationships. My primary research areas include the sustainable use of renewable natural resources, environmental valuation, and biodiversity conservation. I'm very interested in understanding the economic and financial consequences of biodiversity loss.</p>
+    <p>I have a background in economics from Universidad Externado de Colombia. I got a Master's degree in economics from Universidad Nacional de Colombia, and a PhD from Griffith University, Australia.</p>
+  </div>
+
+  <ul class="edu-list">
+    <li><span class="yr">Pregrado</span> Economía, Universidad Externado de Colombia</li>
+    <li><span class="yr">Maestría</span> Economía, Universidad Nacional de Colombia</li>
+    <li><span class="yr">PhD</span> Universidad de Griffith, Australia</li>
+  </ul>
+</section>
+
+<section id="ensenanza">
+  <span class="eyebrow">Enseñanza</span>
+  <h2>Cursos de pregrado y posgrado</h2>
+  <p style="color:var(--paper-dim); max-width:65ch;">Los cursos que enseño abarcan la economía ambiental y de los recursos naturales, el desarrollo económico, y el uso de métodos cuantitativos en la investigación.</p>
+
+  <div class="courses">
+    <div class="course">
+      <span class="cyear">2025/2026</span>
+      <h3>Economía del Medio Ambiente</h3>
+      <p>Carrera de Economía, Universidad del Norte. Este año el curso está enfocado en el estudio de la economía del cambio climático.</p>
+    </div>
+    <div class="course">
+      <span class="cyear">2025/2026</span>
+      <h3>Pensamiento Económico II</h3>
+      <p>Carrera de Economía, Universidad del Norte. Aborda la discusión sobre la desigualdad económica a partir de las ideas de Adam Smith, David Ricardo, Karl Marx, Vilfredo Pareto y Simon Kuznets.</p>
+    </div>
+    <div class="course">
+      <span class="cyear">2025/2026</span>
+      <h3>Econometría</h3>
+      <p>Maestría en Economía, Universidad del Norte. A partir de la distinción entre problemas de predicción e inferencia causal, se introduce a los estudiantes al uso de Machine Learning y su integración en la econometría contemporánea.</p>
+      <a href="https://github.com/andvarga-eco/econometrics_master_uninorte" target="_blank" rel="noopener">Materiales del curso →</a>
+    </div>
+    <div class="course">
+      <span class="cyear">2025</span>
+      <h3>Métodos de Valoración Económica</h3>
+      <p>Doctorado en Ciencias de la Sustentabilidad, Universidad Nacional Toribio Rodríguez de Mendoza, Perú.</p>
+      <a href="https://github.com/andvarga-eco/UNTRM_Valuation" target="_blank" rel="noopener">Materiales del curso →</a>
+    </div>
+  </div>
+</section>
+
+<section id="publicaciones">
+  <span class="eyebrow">Publicaciones</span>
+  
+
+  <details class="pubgroup" open>
+    <summary>Journal articles <span>24</span></summary>
+    <ul class="publist">
+      <li><span class="yr">2025</span>Vargas, A., Diaz, D., &amp; Restrepo Calle, S. — "Non-linear response of catch rates to increasing salinity levels in a small-scale fishery", Environmental Research Letters, 20(10). <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ae0952/meta" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2024</span>Fuentes, N., Schmutzler, J., &amp; Vargas, A. — "Unpacking the multilayered nature of entrepreneurial ecosystems: A conceptual complex adaptive system model", International Journal of Innovation Studies, 8(4), 335–350. <a href="https://www.sciencedirect.com/science/article/pii/S2096248724000328" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2024</span>Vargas, A., Ramos, J., De la Cruz, S. — "Transmisión de choques climáticos a precios pecuarios en mercados regulados y no regulados", Economía Agraria y Recursos Naturales, 24(1). <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=9615253" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2022</span>Vargas, A., Restrepo, S., Diaz, D. — "The portfolio effect in a small-scale fishery reduces catch and fishing income variability in a highly dynamic ecosystem", PLoS ONE, 17(8). <a href="https://doi.org/10.1371/journal.pone.0271172" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2022</span>De la Cruz, S., Vargas, A., Martínez, M. — "Integración espacial de mercados lácteos: efectos de precios regulados", Revista de Economía del Caribe, 29. <a href="https://rcientificas.uninorte.edu.co/index.php/economia/article/view/14640" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2020</span>Vargas, A., Sarmiento, J., Diaz, D. — "Has cost-benefit analysis improved decisions in Colombia? Evidence from the environmental licensing process", Ecological Economics. <a href="https://doi.org/10.1016/j.ecolecon.2020.106807" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2020</span>Rivillas-Ospina, G. et al. — "Alternatives for recovering the ecosystem services and resilience of the Salamanca Island Natural Park, Colombia", Water, 12, 1513. <a href="https://www.mdpi.com/2073-4441/12/5/1513" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2019</span>Cantillo, T., Vargas, A., Cantillo, V., Ramos, J. — "What determines university students' willingness to pay for bikeways?", Transportation. <a href="https://doi.org/10.1007/s11116-019-10014-w" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2018</span>Vargas, A., Diaz, D., Aldana-Domínguez — "Public discourses on conservation and development in a rural community in Colombia: an application of Q-methodology", Biodiversity and Conservation, 28(1), 155–169. <a href="https://doi.org/10.1007/s10531-018-1644-5" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2018</span>Pérez, S., Vargas, A. — "Respuesta del consumidor a la información sobre huella de carbono de los alimentos: un análisis usando un experimento de elección discreta", Revista de Economía del Caribe, 22, 1–27.</li>
+      <li><span class="yr">2018</span>Vargas, A., Roldán, P. — "Ni muy cerca ni muy lejos: parques urbanos y bienestar subjetivo en la ciudad de Barranquilla, Colombia", Lecturas de Economía, 88, 183–205.</li>
+      <li><span class="yr">2017</span>Vargas, A., Lo, A., Howes, M., Rohde, N. — "Social influences on expressed willingness to pay: results of a deliberative monetary valuation study in Colombia", Journal of Environmental Planning and Management, 60(9), 1511–1528. <a href="https://www.tandfonline.com/doi/full/10.1080/09640568.2016.1232646" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2017</span>Vargas, A., Lo, A., Howes, M., Rohde, N. — "The problem of inclusion in deliberative environmental valuation", Environmental Values, 26(2), 157–176. <a href="https://journals.sagepub.com/doi/10.3197/096327117X14847335385472" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2017</span>Vargas, A., Diaz, D. — "Going along with the crowd? The importance of group effects for environmental deliberative monetary valuation", Cuadernos de Economía, 36(70), 75–94.</li>
+      <li><span class="yr">2016</span>Vargas, A., Lo, A., Howes, M., Rohde, N. — "Background inequality and differential participation in deliberative valuation: Lessons from small group discussions on forest conservation in Colombia", Ecological Economics, 129. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0921800915303840" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2015</span>Vargas, A. — "Valoración monetaria deliberativa: preferencias y participación", Ambiente y Sostenibilidad, (5), 57–68.</li>
+      <li><span class="yr">2014</span>Vargas, A., Diaz, D. — "Community based conservation programs and local people willingness to pay for wildlife protection: the case of the cotton-top tamarin in the Colombian Caribbean", Lecturas de Economía, 81.</li>
+      <li><span class="yr">2013</span>Vargas, A. — "Bienestar subjetivo y políticas públicas de los gobiernos locales", Revista de Economía del Caribe, 12.</li>
+      <li><span class="yr">2012</span>Reyes, M., Vargas, A. — "Integral solutions to complex problems: climate change, adaptation policies and payment for ecosystem services schemes", International Journal of Pluralism and Economics Education, 3(2).</li>
+      <li><span class="yr">2011</span>Vargas, A., Reyes, M. — "Incentivos económicos para la protección de áreas naturales: una revisión de la literatura", Lecturas de Economía, 74.</li>
+      <li><span class="yr">2009</span>Vargas, A., Rivera, C. — "Controles a la entrada de capitales y volatilidad de la tasa de cambio: la experiencia colombiana", Coyuntura Económica, 39(1).</li>
+      <li><span class="yr">2008</span>Vargas, A. — "Flujos de capitales, restricciones de liquidez y paradas súbitas: lecciones de países emergentes", Coyuntura Económica, 38(2).</li>
+    </ul>
+  </details>
+
+  <details class="pubgroup">
+    <summary>Working papers <span>4</span></summary>
+    <ul class="publist">
+      <li><span class="yr">2025</span>Vargas, A., Ramos, J. — "Biodiversidad para un sistema de producción alimentario climáticamente resiliente", Serie Documentos Departamento de Economía, No. 58. <a href="https://ideas.repec.org/p/col/000383/000058.html" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2023</span>Orozco, J., Vargas, A., Perilla, J., Gómez, C. — "Contribución de la informalidad a la reducción de la pobreza: un ejercicio de descomposición para las ciudades colombianas", Documentos Departamento de Economía, 55. <a href="https://ideas.repec.org/p/col/000383/000055.html" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2020</span>Vargas, A., Diaz, D., Cantillo, T. — "Preferences of prospective visitors for nature-based recreational activities in the Salamanca Island Protected Area, Colombia", Serie Documentos Departamento de Economía, No. 40. <a href="https://ideas.repec.org/p/col/000383/018415.html" target="_blank" rel="noopener">Enlace</a></li>
+      <li><span class="yr">2019</span>Vargas, A., Diaz, D., Aldana-Domínguez, J. — "Servicios ecosistémicos y estrategias de conservación a nivel local", Serie Documentos Departamento de Economía, No. 35. <a href="https://ideas.repec.org/p/col/000383/018080.html" target="_blank" rel="noopener">Enlace</a></li>
+    </ul>
+  </details>
+
+  <details class="pubgroup">
+    <summary>Libros <span>1</span></summary>
+    <ul class="publist">
+      <li>Ramos Ruiz, J. L., Vargas Pérez, A., Vega Jurado, J., Cuenca Coral, M., Almanza Ramírez, C., Madariaga Orozco, C., Cervantes, M., Salej Higgins, S. (2023). <em>Conocimiento y economía ganadera: gestión del conocimiento en asociaciones productoras de leche.</em> Ed. Universidad del Norte. <a href="https://manglar.uninorte.edu.co/handle/10584/11623#page=1" target="_blank" rel="noopener">Enlace</a></li>
+    </ul>
+  </details>
+</section>
+
+<section id="proyectos">
+  <span class="eyebrow">Investigación y consultoría</span>
+  <p style="color:var(--paper-dim); max-width:65ch;">Participo activamente en proyectos interdisciplinarios. A continuación, una breve descripción de los proyectos en los que he participado y el rol que he desempeñado.</p>
+
+  <details class="pubgroup" open>
+    <summary>Proyectos <span>11</span></summary>
+    <div class="projlist">
+      <div class="proj">
+        <div class="proj-head"><h3>Escuela de liderazgo e innovación para la creación de valor público</h3><span class="meta">Investigador · Ago 2025 · Nuestra Barranquilla</span></div>
+        <p class="desc">Estudio para evaluar el impacto del programa sobre las capacidades de liderazgo de jóvenes. Participé en el diseño metodológico, la recopilación y análisis de datos cuantitativos y cualitativos, la interpretación de resultados y la formulación de sugerencias de mejora.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>MARES – Manglares Azul: restauración y sostenibilidad</h3><span class="meta">Investigador principal · Dic 2024–Jul 2025 · ISA / ISA Intercolombia</span></div>
+        <p class="desc">Estudio de prefactibilidad para un proyecto de emisión de créditos de carbono a partir de la restauración de ecosistemas de manglar en Atlántico, Bolívar y Antioquia. Lideré la selección de áreas potenciales, la estimación de stocks de carbono, y la estructuración del proyecto considerando aspectos económicos, sociales y normativos, incluyendo salvaguardas sociales y ambientales.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Medición del efecto de cámaras de vigilancia (CCTV) en Barranquilla</h3><span class="meta">Investigador · Feb–Abr 2025 · Cámara de Comercio de Barranquilla</span></div>
+        <p class="desc">Estudio para evaluar el efecto de un programa de cámaras de vigilancia sobre la extorsión y el homicidio en zonas comerciales de Barranquilla. Participé como investigador en el análisis de datos cuantitativos y cualitativos.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Intervención socio-productiva y titulación de predios (Carmen de Bolívar y Ovejas)</h3><span class="meta">Investigador · Ene–May 2024 · Fundación Grupo Argos</span></div>
+        <p class="desc">Evaluación de un programa liderado por la Fundación Crecer en Paz para la entrega de tierra a asociaciones de campesinos en Montes de María. Participé en el diseño metodológico y en la recopilación y análisis de datos cuantitativos y cualitativos.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Soluciones colaborativas de agua y saneamiento (Las Nubes y Juan Mina-Galapa)</h3><span class="meta">Investigador · Ago 2023–Ago 2025 · Empresa AAA ESP</span></div>
+        <p class="desc">Proyecto de intervención para mejorar las capacidades comunitarias de gestión del ciclo integral del agua y saneamiento básico, a partir de la co-creación de proyectos productivos (huertas comunitarias, piscicultura, mobiliario urbano). Diseñé la metodología de intervención y evaluación, capacité a las comunidades, y acompañé la implementación.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Fortalecimiento del sistema territorial de CTeI de Córdoba</h3><span class="meta">Investigador · 2021–2023 · Minciencias-SGR</span></div>
+        <p class="desc">Actualización del Plan Departamental de Ciencia, Tecnología e Innovación (PDCTI) de Córdoba. Participé en la construcción de estrategias de desarrollo con enfoque transformativo en sistemas alimentarios.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Gestión del conocimiento para pequeños productores lácteos (Atlántico y Córdoba)</h3><span class="meta">Investigador · 2019–2022 · Minciencias</span></div>
+        <p class="desc">Desarrollo de un sistema de gestión del conocimiento para pequeños productores lácteos. Participé en el diseño metodológico y el análisis de datos cuantitativos y cualitativos.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Manejo integrado de la biodiversidad en dos regiones modelo de Colombia</h3><span class="meta">Investigador principal · 2019–2021 · Minciencias</span></div>
+        <p class="desc">Colaboración académica con la Universidad Libre de Berlín para el estudio de la gestión de la biodiversidad en el Caribe colombiano. Coordiné el intercambio académico y lideré un estudio sobre participación social en el licenciamiento ambiental.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Gobernanza ambiental, acción colectiva y corrupción (Ciénaga Grande de Santa Marta)</h3><span class="meta">Investigador principal · 2017–2018 · Universidad del Norte</span></div>
+        <p class="desc">Análisis de la estructura de gobernanza de la eco-región y su capacidad de respuesta ante choques ambientales. Lideré el desarrollo metodológico, la recopilación y análisis de datos, y coordiné los equipos de trabajo.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Valoración económica de servicios recreativos, bosque seco tropical del Caribe</h3><span class="meta">Investigador principal · 2015–2017 · Universidad del Norte</span></div>
+        <p class="desc">Diseño y valoración de una propuesta de actividades recreativas en el área protegida Vía Parque Isla Salamanca, mediante el método de valoración de elección discreta. Coordiné actividades con las autoridades del área protegida.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>Preferencias de comunidades locales sobre conservación y desarrollo en el Caribe colombiano</h3><span class="meta">Investigador · 2013–2015 · Universidad del Norte</span></div>
+        <p class="desc">Análisis de las preferencias de comunidades aledañas a zonas de bosque seco tropical respecto a la conservación. Lideré un ejercicio de valoración contingente y un análisis de discursos.</p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<footer id="contacto">
+  <div class="mail">andresmv@uninorte.edu.co</div>
+  <div class="socials">
+    <a href="https://www.researchgate.net/profile/Andres-Vargas-10?ev=hdr_xprf" target="_blank" rel="noopener">ResearchGate</a>
+    <a href="https://scholar.google.com/citations?user=Re6wefAAAAAJ&hl=es" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://orcid.org/0000-0002-8642-6154" target="_blank" rel="noopener">ORCID</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.lang-toggle button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const lang = btn.dataset.lang;
+      document.querySelectorAll('.lang-toggle button').forEach(b=>b.classList.toggle('active', b===btn));
+      document.querySelectorAll('.lang-block').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    });
+  });
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', ()=>{
+    const open = navlinks.classList.toggle('open');
+    navtoggle.setAttribute('aria-expanded', open);
+  });
+  navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+    navlinks.classList.remove('open');
+    navtoggle.setAttribute('aria-expanded', false);
+  }));
+</script>
+
+</body>
+</html>

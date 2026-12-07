@@ -1,0 +1,146 @@
+# Artículos en revistas. Para agregar uno nuevo, copia un bloque y edítalo.
+# El sitio cuenta los artículos automáticamente y los ordena por año.
+# Campos: title, authors, year, venue (revista), details (vol., núm., páginas),
+#         doi (sin "https://doi.org/"), url (si no hay DOI)
+
+- title: "Non-linear response of catch rates to increasing salinity levels in a small-scale fishery"
+  authors: "Vargas, A., Diaz, D., & Restrepo Calle, S."
+  year: 2025
+  venue: "Environmental Research Letters"
+  details: "20(10)"
+  doi: "10.1088/1748-9326/ae0952"   # extraído del enlace original
+
+- title: "Unpacking the multilayered nature of entrepreneurial ecosystems: A conceptual complex adaptive system model"
+  authors: "Fuentes, N., Schmutzler, J., & Vargas, A."
+  year: 2024
+  venue: "International Journal of Innovation Studies"
+  details: "8(4), 335–350"
+  url: "https://www.sciencedirect.com/science/article/pii/S2096248724000328"
+
+- title: "Transmisión de choques climáticos a precios pecuarios en mercados regulados y no regulados"
+  authors: "Vargas, A., Ramos, J., & De la Cruz, S."
+  year: 2024
+  venue: "Economía Agraria y Recursos Naturales"
+  details: "24(1)"
+  url: "https://dialnet.unirioja.es/servlet/articulo?codigo=9615253"
+
+- title: "The portfolio effect in a small-scale fishery reduces catch and fishing income variability in a highly dynamic ecosystem"
+  authors: "Vargas, A., Restrepo, S., & Diaz, D."
+  year: 2022
+  venue: "PLoS ONE"
+  details: "17(8)"
+  doi: "10.1371/journal.pone.0271172"
+
+- title: "Integración espacial de mercados lácteos: efectos de precios regulados"
+  authors: "De la Cruz, S., Vargas, A., & Martínez, M."
+  year: 2022
+  venue: "Revista de Economía del Caribe"
+  details: "29"
+  url: "https://rcientificas.uninorte.edu.co/index.php/economia/article/view/14640"
+
+- title: "Has cost-benefit analysis improved decisions in Colombia? Evidence from the environmental licensing process"
+  authors: "Vargas, A., Sarmiento, J., & Diaz, D."
+  year: 2020
+  venue: "Ecological Economics"
+  doi: "10.1016/j.ecolecon.2020.106807"
+
+- title: "Alternatives for recovering the ecosystem services and resilience of the Salamanca Island Natural Park, Colombia"
+  authors: "Rivillas-Ospina, G. et al."
+  year: 2020
+  venue: "Water"
+  details: "12, 1513"
+  url: "https://www.mdpi.com/2073-4441/12/5/1513"
+
+- title: "What determines university students' willingness to pay for bikeways?"
+  authors: "Cantillo, T., Vargas, A., Cantillo, V., & Ramos, J."
+  year: 2019
+  venue: "Transportation"
+  doi: "10.1007/s11116-019-10014-w"
+
+- title: "Public discourses on conservation and development in a rural community in Colombia: an application of Q-methodology"
+  authors: "Vargas, A., Diaz, D., & Aldana-Domínguez"
+  year: 2018
+  venue: "Biodiversity and Conservation"
+  details: "28(1), 155–169"
+  doi: "10.1007/s10531-018-1644-5"
+
+- title: "Respuesta del consumidor a la información sobre huella de carbono de los alimentos: un análisis usando un experimento de elección discreta"
+  authors: "Pérez, S., & Vargas, A."
+  year: 2018
+  venue: "Revista de Economía del Caribe"
+  details: "22, 1–27"
+
+- title: "Ni muy cerca ni muy lejos: parques urbanos y bienestar subjetivo en la ciudad de Barranquilla, Colombia"
+  authors: "Vargas, A., & Roldán, P."
+  year: 2018
+  venue: "Lecturas de Economía"
+  details: "88, 183–205"
+
+- title: "Social influences on expressed willingness to pay: results of a deliberative monetary valuation study in Colombia"
+  authors: "Vargas, A., Lo, A., Howes, M., & Rohde, N."
+  year: 2017
+  venue: "Journal of Environmental Planning and Management"
+  details: "60(9), 1511–1528"
+  doi: "10.1080/09640568.2016.1232646"   # extraído del enlace original
+
+- title: "The problem of inclusion in deliberative environmental valuation"
+  authors: "Vargas, A., Lo, A., Howes, M., & Rohde, N."
+  year: 2017
+  venue: "Environmental Values"
+  details: "26(2), 157–176"
+  doi: "10.3197/096327117X14847335385472"   # extraído del enlace original
+
+- title: "Going along with the crowd? The importance of group effects for environmental deliberative monetary valuation"
+  authors: "Vargas, A., & Diaz, D."
+  year: 2017
+  venue: "Cuadernos de Economía"
+  details: "36(70), 75–94"
+
+- title: "Background inequality and differential participation in deliberative valuation: Lessons from small group discussions on forest conservation in Colombia"
+  authors: "Vargas, A., Lo, A., Howes, M., & Rohde, N."
+  year: 2016
+  venue: "Ecological Economics"
+  details: "129"
+  url: "https://www.sciencedirect.com/science/article/abs/pii/S0921800915303840"
+
+- title: "Valoración monetaria deliberativa: preferencias y participación"
+  authors: "Vargas, A."
+  year: 2015
+  venue: "Ambiente y Sostenibilidad"
+  details: "(5), 57–68"
+
+- title: "Community based conservation programs and local people willingness to pay for wildlife protection: the case of the cotton-top tamarin in the Colombian Caribbean"
+  authors: "Vargas, A., & Diaz, D."
+  year: 2014
+  venue: "Lecturas de Economía"
+  details: "81"
+
+- title: "Bienestar subjetivo y políticas públicas de los gobiernos locales"
+  authors: "Vargas, A."
+  year: 2013
+  venue: "Revista de Economía del Caribe"
+  details: "12"
+
+- title: "Integral solutions to complex problems: climate change, adaptation policies and payment for ecosystem services schemes"
+  authors: "Reyes, M., & Vargas, A."
+  year: 2012
+  venue: "International Journal of Pluralism and Economics Education"
+  details: "3(2)"
+
+- title: "Incentivos económicos para la protección de áreas naturales: una revisión de la literatura"
+  authors: "Vargas, A., & Reyes, M."
+  year: 2011
+  venue: "Lecturas de Economía"
+  details: "74"
+
+- title: "Controles a la entrada de capitales y volatilidad de la tasa de cambio: la experiencia colombiana"
+  authors: "Vargas, A., & Rivera, C."
+  year: 2009
+  venue: "Coyuntura Económica"
+  details: "39(1)"
+
+- title: "Flujos de capitales, restricciones de liquidez y paradas súbitas: lecciones de países emergentes"
+  authors: "Vargas, A."
+  year: 2008
+  venue: "Coyuntura Económica"
+  details: "38(2)"

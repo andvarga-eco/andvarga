@@ -1,0 +1,24 @@
+/*-- scss:defaults --*/
+// Modo oscuro: cielo caribeño de noche
+$body-bg: #0A1F2B;
+$body-color: #E3F1F8;
+$link-color: #6CC6F2;
+$link-hover-color: #5FD08A;
+$headings-color: #5FD08A;
+$navbar-bg: #06301A;
+$footer-bg: #071822;
+$footer-fg: #E3F1F8;
+
+$c-tinta: #0B2A3A;
+$c-cielo-hondo: #6CC6F2;
+$c-selva-hondo: #5FD08A;
+$c-selva-claro: #123D27;
+$c-cielo-claro: #1D4A63;
+$c-tarjeta: #0F2B3B;
+$c-linea: rgba(227, 241, 248, .14);
+$c-texto-suave: #A9C4D2;
+
+/*-- scss:rules --*/
+.etiqueta { color: #E3F1F8; }
+.datos-rapidos .grado { color: #5FD08A; }
+.antetitulo { color: #8BE3AE; }

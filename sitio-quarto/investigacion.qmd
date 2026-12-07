@@ -1,0 +1,34 @@
+---
+title: "Investigación"
+subtitle: "Economía de las relaciones entre los humanos y la naturaleza: uso sostenible de recursos renovables, valoración ambiental y conservación de la biodiversidad."
+listing:
+  - id: articulos
+    contents: data/articulos.yml
+    template: _ejs/publicaciones.ejs
+    sort: "year desc"
+  - id: documentos
+    contents: data/documentos.yml
+    template: _ejs/publicaciones.ejs
+    sort: "year desc"
+  - id: libros
+    contents: data/libros.yml
+    template: _ejs/publicaciones.ejs
+    sort: "year desc"
+---
+
+Mis publicaciones también están en [Google Scholar](https://scholar.google.com/citations?user=Re6wefAAAAAJ&hl=es), [ORCID](https://orcid.org/0000-0002-8642-6154) y [ResearchGate](https://www.researchgate.net/profile/Andres-Vargas-10).
+
+## Artículos en revistas
+
+::: {#articulos}
+:::
+
+## Documentos de trabajo
+
+::: {#documentos}
+:::
+
+## Libros
+
+::: {#libros}
+:::

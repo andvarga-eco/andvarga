@@ -1,0 +1,25 @@
+```{=html}
+<p class="conteo"><%= items.length %> <%= items.length === 1 ? 'publicación' : 'publicaciones' %></p>
+<ol class="lista-pubs">
+<% let anioPrevio = null; %>
+<% for (const item of items) { %>
+  <% const autores = (item.authors || '').replace(/(Vargas(?: Pérez)?, A\.)/g, '<strong>$1</strong>'); %>
+  <% const enlace = item.doi ? ('https://doi.org/' + item.doi) : item.url; %>
+  <li class="pub">
+    <div class="pub-anio"><%= item.year !== anioPrevio ? item.year : '' %></div>
+    <% anioPrevio = item.year; %>
+    <div class="pub-cuerpo">
+      <div class="pub-titulo"><% if (item.libro) { %><em><%= item.title %></em><% } else { %><%= item.title %><% } %></div>
+      <div class="pub-autores"><%= autores %></div>
+      <div class="pub-fuente"><em><%= item.venue %></em><% if (item.details) { %>, <%= item.details %><% } %></div>
+      <% if (enlace) { %>
+      <div class="pub-enlaces">
+        <% if (item.doi) { %><a class="chip" href="https://doi.org/<%= item.doi %>"><i class="bi bi-link-45deg"></i> DOI: <%= item.doi %></a>
+        <% } else { %><a class="chip" href="<%= item.url %>"><i class="bi bi-box-arrow-up-right"></i> Ver publicación</a><% } %>
+      </div>
+      <% } %>
+    </div>
+  </li>
+<% } %>
+</ol>
+```

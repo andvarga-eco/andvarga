@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: _site
+
+lang: es
+
+website:
+  title: "Andrés Vargas"
+  description: "Economista. Uso sostenible de recursos naturales, valoración ambiental y conservación de la biodiversidad."
+  site-url: "https://andvarga-eco.github.io/andvarga/"
+  favicon: images/profile.jpeg
+  page-navigation: false
+  navbar:
+    pinned: true
+    left:
+      - text: "Investigación"
+        href: investigacion.qmd
+      - text: "Docencia"
+        href: docencia.qmd
+      - text: "Proyectos"
+        href: proyectos.qmd
+    right:
+      - text: "English"
+        href: en.qmd
+      - icon: envelope
+        href: "mailto:andresmv@uninorte.edu.co"
+        aria-label: Correo
+      - icon: github
+        href: "https://github.com/andvarga-eco"
+        aria-label: GitHub
+  page-footer:
+    left: |
+      © 2026 Andrés Vargas · Universidad del Norte, Barranquilla
+    right: |
+      [andresmv@uninorte.edu.co](mailto:andresmv@uninorte.edu.co) ·
+      [Google Scholar](https://scholar.google.com/citations?user=Re6wefAAAAAJ&hl=es) ·
+      [ORCID](https://orcid.org/0000-0002-8642-6154) ·
+      [ResearchGate](https://www.researchgate.net/profile/Andres-Vargas-10) ·
+      Hecho con [Quarto](https://quarto.org)
+
+format:
+  html:
+    theme:
+      light: [html/cielo.scss]
+      dark: [html/cielo.scss, html/noche.scss]
+    respect-user-color-scheme: true
+    toc: false
+    title-block-banner: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    link-external-icon: false

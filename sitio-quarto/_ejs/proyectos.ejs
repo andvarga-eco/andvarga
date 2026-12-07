@@ -1,0 +1,16 @@
+```{=html}
+<p class="conteo"><%= items.length %> proyectos</p>
+<div class="lista-proyectos">
+<% for (const item of items) { %>
+  <article class="proyecto">
+    <div class="proyecto-meta">
+      <span class="etiqueta <%= item.rol === 'Investigador principal' ? 'etiqueta-ip' : '' %>"><%= item.rol %></span>
+      <span class="proyecto-fechas"><%= item.fechas %></span>
+    </div>
+    <h3 class="proyecto-titulo"><%= item.title %></h3>
+    <div class="proyecto-financiador"><i class="bi bi-building"></i> <%= item.financiador %></div>
+    <p class="proyecto-desc"><%= item.descripcion %></p>
+  </article>
+<% } %>
+</div>
+```

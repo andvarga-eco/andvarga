@@ -1,0 +1,186 @@
+/*-- scss:defaults --*/
+
+// Paleta: azul del cielo caribeño en verano + verde intenso de la vegetación tropical
+$cielo:          #2EA8E6 !default;   // azul cielo (color base 1)
+$cielo-claro:    #BDE6FA !default;
+$cielo-bruma:    #EEF8FD !default;
+$cielo-hondo:    #0B6FA4 !default;   // versión oscura para texto/enlaces (contraste AA)
+$selva:          #0E8A3E !default;   // verde tropical (color base 2)
+$selva-hondo:    #075C2A !default;
+$selva-claro:    #DDF3E5 !default;
+$tinta:          #0B2A3A !default;
+
+$primary:   $selva !default;
+$secondary: $cielo-hondo !default;
+$body-bg:   #FFFFFF !default;
+$body-color: $tinta !default;
+$link-color: $cielo-hondo !default;
+$link-hover-color: $selva !default;
+
+$navbar-bg: $selva-hondo !default;
+$navbar-fg: #FFFFFF !default;
+$navbar-hl: $cielo-claro !default;
+$footer-bg: $cielo-bruma !default;
+$footer-fg: $tinta !default;
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+$font-family-sans-serif: "Atkinson Hyperlegible", system-ui, sans-serif !default;
+$headings-font-family: "Bricolage Grotesque", system-ui, sans-serif !default;
+$font-family-monospace: "JetBrains Mono", monospace !default;
+$headings-font-weight: 700 !default;
+$headings-color: $selva-hondo !default;
+$font-size-root: 17px !default;
+
+$border-radius: .6rem !default;
+
+// Colores expuestos para las reglas
+$c-cielo: $cielo !default;
+$c-cielo-claro: $cielo-claro !default;
+$c-cielo-bruma: $cielo-bruma !default;
+$c-cielo-hondo: $cielo-hondo !default;
+$c-selva: $selva !default;
+$c-selva-hondo: $selva-hondo !default;
+$c-selva-claro: $selva-claro !default;
+$c-tinta: $tinta !default;
+$c-tarjeta: #FFFFFF !default;
+$c-linea: rgba(11, 42, 58, .12) !default;
+$c-texto-suave: #3E5A68 !default;
+
+/*-- scss:rules --*/
+
+// Franja de cielo bajo la barra de navegación
+.navbar {
+  border-bottom: 5px solid $c-cielo;
+  .navbar-title { font-family: $headings-font-family; font-weight: 800; letter-spacing: -.01em; }
+  .nav-link { font-weight: 700; }
+}
+
+// Silueta de follaje (SVG) usada como borde inferior de los banners de cielo
+$follaje: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0,60 L0,34 C40,20 70,40 110,26 C150,12 175,36 215,30 C260,22 280,6 330,18 C380,30 400,44 450,32 C500,20 520,4 575,14 C630,24 650,40 700,34 C750,28 770,10 820,16 C870,22 895,42 945,36 C995,30 1020,8 1070,14 C1120,20 1150,36 1200,28 L1200,60 Z' fill='%230E8A3E'/><path d='M0,60 L0,46 C60,36 90,52 150,44 C210,36 240,26 300,36 C360,46 390,56 450,48 C510,40 540,30 600,40 C660,50 690,56 750,48 C810,40 840,30 900,40 C960,50 990,54 1050,46 C1110,38 1150,44 1200,40 L1200,60 Z' fill='%23075C2A'/></svg>";
+
+.quarto-title-banner {
+  position: relative;
+  background: linear-gradient(180deg, #7FCBF2 0%, $c-cielo 100%) !important;
+  color: $c-tinta !important;
+  padding-top: 3rem !important;
+  padding-bottom: 4.5rem !important;
+  margin-bottom: 2rem;
+  &::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
+    background: url($follaje) no-repeat bottom / 100% 100%;
+  }
+  .title { color: $c-tinta !important; font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  .subtitle { color: $c-tinta !important; opacity: .9; max-width: 60ch; font-size: 1.15rem; }
+}
+
+// Página de inicio (plantilla "trestles")
+.antetitulo {
+  display: inline-block;
+  font-family: $font-family-monospace;
+  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  color: $c-selva-hondo; background: $c-selva-claro;
+  padding: .25rem .7rem; border-radius: 100px; margin-bottom: 1rem;
+}
+
+div.quarto-about-trestles {
+  margin-top: 1.5rem;
+  .about-entity {
+    //background: linear-gradient(180deg, #7FCBF2 0%, $c-cielo 70%, $c-selva 100%);
+    background:transparent;
+    border-radius: 1.4rem;
+    padding: 2rem 1.25rem 1.5rem;
+    color: $c-tinta;
+    .about-image { border: 5px solid #FFFFFF; box-shadow: 0 10px 30px rgba(7, 92, 42, .35); }
+    .about-title, .title { color: #0B2A3A !important; font-weight: 800; }
+    .about-subtitle { color: #0B2A3A !important; }
+    .about-links .about-link {
+      background: rgba(255,255,255,.9); color: #075C2A !important; border: none; font-weight: 700;
+      &:hover { background: #FFFFFF; color: #0B6FA4 !important; }
+    }
+  }
+    .about-contents {
+    border-left: none;
+  }
+}
+
+.boton-idioma {
+  display: inline-block; margin: .3rem 0 1.5rem;
+  font-family: $font-family-monospace; font-size: .85rem;
+  border: 2px solid $c-cielo; border-radius: 100px; padding: .3rem 1rem; text-decoration: none;
+  &:hover { background: $c-cielo; color: $c-tinta; }
+}
+
+.datos-rapidos {
+  margin-top: 1rem;
+  h3 { font-size: 1.15rem; border-bottom: 3px solid $c-cielo; padding-bottom: .3rem; display: inline-block; }
+  ul { padding-left: 1.1rem; li::marker { color: $c-selva; } }
+  p { margin-bottom: .8rem; line-height: 1.35; }
+  .grado { display: block; font-weight: 700; color: $c-selva-hondo; }
+}
+
+// Elementos compartidos
+h2 {
+  margin-top: 2.5rem;
+  border-bottom: none !important;
+  &::after { content: ""; display: block; width: 3.5rem; height: 5px; border-radius: 3px;
+             margin-top: .4rem; background: linear-gradient(90deg, $c-cielo, $c-selva); }
+}
+.conteo { font-family: $font-family-monospace; font-size: .82rem; color: $c-texto-suave; margin: -.2rem 0 1rem; }
+.etiqueta {
+  display: inline-block; font-family: $font-family-monospace; font-size: .72rem; letter-spacing: .04em;
+  text-transform: uppercase; padding: .15rem .55rem; border-radius: 100px;
+  background: $c-cielo-claro; color: $c-tinta;
+  &.etiqueta-ip { background: $c-selva; color: #FFFFFF; }
+}
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-family: $font-family-monospace; font-size: .76rem; text-decoration: none;
+  padding: .2rem .65rem; border-radius: 100px; border: 1px solid $c-linea;
+  color: $c-cielo-hondo; word-break: break-all;
+  &:hover { border-color: $c-selva; color: $c-selva; }
+}
+
+// Publicaciones
+.lista-pubs { list-style: none; padding: 0; margin: 0 0 1rem; }
+.pub {
+  display: grid; grid-template-columns: 4.2rem 1fr; gap: 1rem;
+  padding: .9rem 0; border-top: 1px solid $c-linea;
+}
+.pub-anio { font-family: $font-family-monospace; font-weight: 500; color: $c-selva-hondo; padding-top: .1rem; }
+.pub-titulo { font-weight: 700; line-height: 1.3; }
+.pub-autores { color: $c-texto-suave; font-size: .93rem; margin-top: .15rem; strong { color: $body-color; } }
+.pub-fuente { font-size: .93rem; }
+.pub-enlaces { margin-top: .4rem; }
+
+// Proyectos
+.lista-proyectos { border-left: 4px solid $c-cielo-claro; padding-left: 1.4rem; }
+.proyecto {
+  position: relative; padding: .4rem 0 1.4rem;
+  &::before { content: ""; position: absolute; left: calc(-1.4rem - 10px); top: .75rem;
+              width: 16px; height: 16px; border-radius: 50%; background: $c-selva; border: 3px solid $c-cielo-claro; }
+}
+.proyecto-meta { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.proyecto-fechas { font-family: $font-family-monospace; font-size: .82rem; color: $c-texto-suave; }
+.proyecto-titulo { font-size: 1.2rem; margin: .45rem 0 .2rem; }
+.proyecto-financiador { font-size: .9rem; color: $c-cielo-hondo; font-weight: 700; }
+.proyecto-desc { margin: .5rem 0 0; max-width: 72ch; }
+
+// Cursos
+.curso {
+  background: $c-tarjeta; border: 1px solid $c-linea; border-top: 6px solid $c-cielo;
+  border-radius: $border-radius; padding: 1.2rem 1.3rem;
+  &:nth-child(even) { border-top-color: $c-selva; }
+}
+.curso-meta { display: flex; gap: .6rem; align-items: center; }
+.curso-periodo { font-family: $font-family-monospace; font-size: .82rem; color: $c-texto-suave; }
+.curso-titulo { font-size: 1.2rem; margin: .5rem 0 .3rem; }
+.curso-programa { color: $c-texto-suave; font-size: .92rem; margin-bottom: .5rem; }
+
+// Pie de página
+.nav-footer { border-top: 5px solid $c-selva; font-size: .88rem; }
+
+@media (max-width: 575px) {
+  .pub { grid-template-columns: 1fr; gap: .2rem; }
+}

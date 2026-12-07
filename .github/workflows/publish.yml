@@ -1,0 +1,41 @@
+# Renderiza el sitio con Quarto y lo publica en GitHub Pages
+# cada vez que se hace push a la rama main.
+# Va en la RAÍZ del repositorio (website_personal/.github/workflows/publish.yml);
+# el sitio Quarto vive en la subcarpeta sitio-quarto/.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Renderizar
+        run: quarto render sitio-quarto
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio-quarto/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

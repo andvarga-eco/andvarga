@@ -1,0 +1,14 @@
+---
+title: "Docencia"
+subtitle: "Cursos de pregrado y posgrado"
+listing:
+  - id: cursos
+    contents: data/cursos.yml
+    template: _ejs/cursos.ejs
+    sort: false
+---
+
+Los cursos que enseño abarcan la economía ambiental y de los recursos naturales, el desarrollo económico, y el uso de métodos cuantitativos en la investigación.
+
+::: {#cursos}
+:::

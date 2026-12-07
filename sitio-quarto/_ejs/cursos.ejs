@@ -1,0 +1,13 @@
+```{=html}
+<div class="grid lista-cursos">
+<% for (const item of items) { %>
+  <article class="g-col-12 g-col-md-6 curso">
+    <div class="curso-meta"><span class="etiqueta"><%= item.nivel %></span> <span class="curso-periodo"><%= item.periodo %></span></div>
+    <h3 class="curso-titulo"><%= item.title %></h3>
+    <p class="curso-programa"><%= item.programa %></p>
+    <% if (item.descripcion) { %><p class="curso-desc"><%= item.descripcion %></p><% } %>
+    <% if (item.materiales) { %><a class="chip" href="<%= item.materiales %>"><i class="bi bi-github"></i> Materiales del curso</a><% } %>
+  </article>
+<% } %>
+</div>
+```

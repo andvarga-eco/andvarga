@@ -1,0 +1,5 @@
+---
+title: "Página no encontrada"
+---
+
+La página que buscas no existe o cambió de lugar. [Volver al inicio](index.qmd).

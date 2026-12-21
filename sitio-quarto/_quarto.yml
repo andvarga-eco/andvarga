@@ -10,6 +10,12 @@ website:
   site-url: "https://andvarga-eco.github.io/andvarga/"
   favicon: images/profile.jpeg
   page-navigation: false
+  open-graph:
+    locale: es_CO
+    site-name: "Andrés Vargas"
+  twitter-card:
+    card-style: summary
+  image: images/profile.jpeg
   navbar:
     pinned: true
     left:
@@ -45,6 +51,9 @@ format:
       dark: [html/cielo.scss, html/noche.scss]
     respect-user-color-scheme: true
     toc: false
+    canonical-url: true
+    include-in-header:
+      - html/google-verificacion.html
     title-block-banner: true
     smooth-scroll: true
     link-external-newwindow: true

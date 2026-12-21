@@ -1,7 +1,11 @@
 ---
 title: "Andrés Vargas"
 subtitle: "Profesor · Universidad del Norte"
-pagetitle: "Andrés Vargas | Economía ambiental y de recursos naturales"
+pagetitle: "Economista ambiental, Universidad del Norte"
+description-meta: "Andrés Vargas, economista y profesor de la Universidad del Norte (Barranquilla, Colombia). Investiga economía ambiental, valoración ambiental y conservación de la biodiversidad."
+canonical-url: "https://andvarga-eco.github.io/andvarga/"
+include-in-header:
+  - html/seo-inicio.html
 title-block-banner: false
 image: images/profile.jpeg
 page-layout: full

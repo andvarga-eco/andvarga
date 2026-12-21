@@ -1,5 +1,7 @@
 ---
 title: "Docencia"
+pagetitle: "Docencia y cursos"
+description-meta: "Cursos de Andrés Vargas en la Universidad del Norte: economía del medio ambiente, econometría, pensamiento económico y métodos de valoración económica."
 subtitle: "Cursos de pregrado y posgrado"
 listing:
   - id: cursos

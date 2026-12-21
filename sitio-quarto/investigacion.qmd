@@ -1,5 +1,7 @@
 ---
 title: "Investigación"
+pagetitle: "Investigación y publicaciones"
+description-meta: "Artículos, documentos de trabajo y libros de Andrés Vargas sobre economía ambiental, valoración ambiental, pesca artesanal y conservación de la biodiversidad en Colombia."
 subtitle: "Economía de las relaciones entre los humanos y la naturaleza: uso sostenible de recursos renovables, valoración ambiental y conservación de la biodiversidad."
 listing:
   - id: articulos

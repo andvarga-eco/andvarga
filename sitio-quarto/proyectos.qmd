@@ -1,5 +1,7 @@
 ---
 title: "Proyectos"
+pagetitle: "Proyectos de investigación"
+description-meta: "Proyectos de investigación y consultoría de Andrés Vargas: manglares y carbono, biodiversidad, agua y saneamiento, y desarrollo en el Caribe colombiano."
 subtitle: "Investigación y consultoría"
 listing:
   - id: proyectos

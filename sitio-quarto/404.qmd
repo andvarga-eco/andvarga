@@ -1,5 +1,7 @@
 ---
 title: "Página no encontrada"
+include-in-header:
+  - text: '<meta name="robots" content="noindex">'
 ---
 
 La página que buscas no existe o cambió de lugar. [Volver al inicio](index.qmd).

@@ -1,7 +1,12 @@
 ---
 title: "Andrés Vargas"
 subtitle: "Professor · Universidad del Norte"
-pagetitle: "Andrés Vargas | Environmental and natural resource economics"
+pagetitle: "Environmental economist, Universidad del Norte"
+description-meta: "Andrés Vargas, economist and professor at Universidad del Norte (Barranquilla, Colombia). Research on environmental economics, environmental valuation and biodiversity conservation."
+open-graph:
+  locale: en_US
+include-in-header:
+  - html/seo-inicio.html
 lang: en
 title-block-banner: false
 image: images/profile.jpeg
